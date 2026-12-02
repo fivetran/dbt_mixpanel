@@ -1,3 +1,19 @@
+# dbt_mixpanel v0.19.0
+
+[PR #78](https://github.com/fivetran/dbt_mixpanel/pull/78) includes the following updates:
+
+## Schema/Data Change (--full-refresh required after upgrading)
+**3 total changes • 1 possible breaking change**
+
+| Data Model(s) | Change type | Old | New | Notes |
+| ------------- | ----------- | --- | --- | ----- |
+| mixpanel__monthly_events<br>(Breaking) | Changed field/model | Incremental runs only saw events inside the lookback window, so long-time users counted as new, repeat and return users were missed, and churn was 0 for the first month of each run. | Incremental runs read one extra month of events and take each user's all-time first event from `int_mixpanel__user_first_event`, so results match a full refresh. | Past months stay incorrect until you run `dbt run --full-refresh`. |
+| mixpanel__monthly_events | Changed field/model | `number_of_return_users` counted users whose previous active month was more than one month back. | `number_of_return_users` counts users who performed the event before this month but not in the previous month. | Same results on a full refresh. With `date_range_start` set, users active before that date now count as returning instead of new, as the `number_of_new_users` description states. |
+| int_mixpanel__user_first_event | New field/model |  |  | Incremental table of each user's first and last event day per event type, so incremental runs of `mixpanel__monthly_events` don't re-scan all events. |
+
+## Contributors
+- [@porkedchop](https://github.com/porkedchop) ([PR #75](https://github.com/fivetran/dbt_mixpanel/pull/75)) — porkedchop: Reported and diagnosed the incremental bug in issue 74 and opened PR 75.
+
 # dbt_mixpanel v0.18.0
 
 [PR #77](https://github.com/fivetran/dbt_mixpanel/pull/77) includes the following updates:
