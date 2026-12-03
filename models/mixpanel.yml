@@ -246,8 +246,7 @@ models:
   - name: mixpanel__monthly_events
     description: >
       Table of each **event type's** monthly history of activity, as reflected in user retention and event metrics.
-      A month appears for an event type even when nobody performed it, so churn is counted in the calendar month
-      users stopped performing the event.
+      A month appears for an event type even when nobody performed it.
 
       Default materialization is incremental.
     
