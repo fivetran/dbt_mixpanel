@@ -25,6 +25,19 @@ schema_data_changes:
       before that date now count as returning instead of new, as the `number_of_new_users`
       description states.
   - models:
+    - mixpanel__monthly_events
+    change_type: Changed field/model
+    old: '`number_of_churn_users` was measured against the previous month that had activity,
+      which is not always the previous calendar month, and an event type only had a row
+      for the months it was performed in.'
+    new: '`number_of_churn_users` counts users who performed the event during the previous
+      calendar month but not this month. An event type also has a row for the month after
+      each month it was performed in, even if nobody performed it then.'
+    is_breaking: false
+    notes: Churn moves to the calendar month users stopped performing the event. Where an
+      event type has a gap in activity, the first month of the gap is a new row holding that
+      churn and the next month with activity drops to 0 churn.
+  - models:
     - int_mixpanel__user_first_event
     change_type: New field/model
     is_breaking: false
