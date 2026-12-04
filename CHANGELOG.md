@@ -13,7 +13,7 @@
 | int_mixpanel__user_first_event | New field/model |  |  | Incremental table of each user's first and last event day per event type, so incremental runs of `mixpanel__monthly_events` don't re-scan all events. |
 
 ## Contributors
-- [@porkedchop](https://github.com/porkedchop) ([PR #75](https://github.com/fivetran/dbt_mixpanel/pull/75)) — porkedchop: Reported and diagnosed the incremental bug in issue 74 and opened PR 75.
+- [@porkedchop](https://github.com/porkedchop) ([PR #75](https://github.com/fivetran/dbt_mixpanel/pull/75))
 
 # dbt_mixpanel v0.18.0
 
