@@ -45,9 +45,6 @@ schema_data_changes:
     notes: Incremental table of each user's first and last event day per event type,
       so incremental runs of `mixpanel__monthly_events` don't re-scan all events.
 contributors:
-- name: porkedchop
-  github_handle: porkedchop
-  contribution: Reported and diagnosed the incremental bug in issue 74 and opened
-    PR 75.
+- github_handle: porkedchop
   pr_number: 75
 date: '2026-12-02'
