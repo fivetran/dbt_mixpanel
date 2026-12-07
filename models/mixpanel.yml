@@ -246,6 +246,7 @@ models:
   - name: mixpanel__monthly_events
     description: >
       Table of each **event type's** monthly history of activity, as reflected in user retention and event metrics.
+      A month appears for an event type even when nobody performed it.
 
       Default materialization is incremental.
     
@@ -275,7 +276,7 @@ models:
         description: The number of unique users who have performed this event before, but not recently (in the last calendar month).
 
       - name: number_of_churn_users
-        description: The number of unique users who performed this kind of event last month, but not this month. 
+        description: The number of unique users who performed this kind of event during the previous calendar month, but not this month.
 
       - name: unique_key
         description: Unique key used for the incremental model configuration. Concats `event_type`, `date_month` and `source_relation`
