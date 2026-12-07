@@ -1,6 +1,6 @@
 config-version: 2
 name: 'mixpanel'
-version: '0.18.0'
+version: '0.19.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
   mixpanel:
@@ -10,7 +10,7 @@ models:
       # must be a view or table (not ephemeral) since stg_mixpanel__user_event_date_spine
       # queries it directly via dbt_utils.get_single_value
       stg_mixpanel__user_first_event:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 vars:
   mixpanel:
     event_table: "{{ source('mixpanel', 'event') }}"
