@@ -2,7 +2,7 @@
     config(
         materialized='incremental' if mixpanel.is_incremental_compatible() else 'table',
         unique_key='unique_key',
-        incremental_strategy='insert_overwrite' if target.type in ('bigquery', 'spark', 'databricks', 'lakecompute') else 'delete+insert',
+        incremental_strategy='insert_overwrite' if target.type in ('bigquery', 'spark', 'databricks') else 'delete+insert',
         partition_by={
             "field": "date_day", 
             "data_type": "date"
