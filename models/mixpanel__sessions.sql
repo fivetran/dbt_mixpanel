@@ -13,7 +13,7 @@
     )
 }}
 
--- need to grab all events for relevant users
+-- grab events within the lookback window on incremental runs (sessionization partitions by date_day)
 with events as (
 
     select 
@@ -38,15 +38,9 @@ with events as (
 
     {% if is_incremental() %}
 
-    -- grab ALL events for each user to appropriately use window functions to sessionize
-    and coalesce(device_id, people_id) in (
-
-        select distinct coalesce(device_id, people_id)
-        from {{ ref('mixpanel__event') }}
-
-        where cast(occurred_at as date) >= 
-        {{ mixpanel.mixpanel_lookback(from_date="max(session_started_on_day)", interval=var('lookback_window', 7), datepart='day') }}
-    )
+    -- sessionization partitions by (user_id, date_day), so events prior to the lookback window cannot affect sessions in the lookback window
+    and date_day >= {{ mixpanel.mixpanel_lookback(from_date="max(session_started_on_day)", interval=var('lookback_window', 7), datepart='day') }}
+    and coalesce(device_id, people_id) is not null
 
     {% endif %}
 ),
