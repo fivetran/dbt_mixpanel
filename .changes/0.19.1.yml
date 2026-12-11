@@ -1,0 +1,9 @@
+version: 0.19.1
+pr_number: 82
+under_the_hood:
+  - description: Makes incremental runs of `mixpanel__sessions` cheaper. Previously, the model scanned the full user event history on every incremental run. It now reads only the events inside the window. Output is unchanged.
+contributors:
+  - name: Morgan279
+    github_handle: Morgan279
+    contribution: Reported the issue and contributed the fix.
+    pr_number: 81
